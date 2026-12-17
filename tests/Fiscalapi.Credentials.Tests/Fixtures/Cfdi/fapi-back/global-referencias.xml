@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Serie="F" Folio="&lt;normalizado&gt;" Fecha="&lt;normalizado&gt;" Sello="&lt;normalizado&gt;" FormaPago="99" NoCertificado="&lt;normalizado&gt;" Certificado="&lt;normalizado&gt;" CondicionesDePago="CondicionesDePago" SubTotal="844.98" Moneda="MXN" Total="980.18" TipoDeComprobante="I" Exportacion="01" MetodoPago="PUE" LugarExpedicion="42501" xmlns:cfdi="http://www.sat.gob.mx/cfd/4">
+  <cfdi:InformacionGlobal Periodicidad="01" Meses="01" Año="2025" />
+  <cfdi:Emisor Rfc="EKU9003173C9" Nombre="ESCUELA KEMPER URGATE" RegimenFiscal="601" />
+  <cfdi:Receptor Rfc="XAXX010101000" Nombre="PUBLICO EN GENERAL" DomicilioFiscalReceptor="42501" RegimenFiscalReceptor="616" UsoCFDI="S01" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" NoIdentificacion="01010101" Cantidad="1" ClaveUnidad="ACT" Descripcion="Venta" ValorUnitario="130" Importe="130" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="130" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="20.800000" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ClaveProdServ="01010101" NoIdentificacion="01010101" Cantidad="1" ClaveUnidad="ACT" Descripcion="Venta" ValorUnitario="359.98" Importe="359.98" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="359.98" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="57.596800" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ClaveProdServ="01010101" NoIdentificacion="01010101" Cantidad="1" ClaveUnidad="ACT" Descripcion="Venta" ValorUnitario="355.00" Importe="355.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="355.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="56.800000" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="135.20">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="844.98" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="135.20" />
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+</cfdi:Comprobante>

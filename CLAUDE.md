@@ -18,15 +18,21 @@ dotnet pack  --configuration Release --output ./nupkg
 
 Publishing is handled by `.github/workflows/CICD.yml` (manual `workflow_dispatch`), which reads the version from the csproj and pushes to nuget.org with Trusted Publishing (OIDC via `NuGet/login`, no API key secret).
 
-There is **no test project** in the solution — do not claim tests pass; there is nothing to run. If you add tests, add a new test project to `fiscalapi-credentials.sln`.
+Tests live in `tests/Fiscalapi.Credentials.Tests` (xUnit, `net10.0`), excluded from the library by `DefaultItemExcludes`:
+
+```bash
+dotnet test tests/Fiscalapi.Credentials.Tests/Fiscalapi.Credentials.Tests.csproj
+```
+
+`Fixtures/OriginalStrings` holds the cadena original that the published 4.0.469 produced for each CFDI in `Fixtures/Cfdi`; the output of `GetOriginalStringByXmlString` must stay byte-identical to it. `Fixtures/Signatures` holds the SHA-256 of the 1 000 SHA256 and 1 000 SHA1 signatures (and of both PEMs) that 4.0.469 produced with the SAT test CSD in `Fixtures/Csd` (password in `CsdFixtures`); signatures must stay byte-identical too.
 
 ## Architecture
 
 The public API is three cooperating classes in `Core/`, backed by small helpers in `Common/`.
 
 - **`Certificate`** (`Core/Certificate.cs`) — wraps a `.cer` (X.509 DER) supplied as a base64 string. Internally builds an `X509Certificate2` on construction and exposes SAT-relevant metadata (`Rfc`, `Organization`, `SerialNumber`, `CertificateNumber`, `ValidFrom`/`ValidTo`, `IsFiel()`, `IsValid()`). Also converts DER → PEM via `GetPemRepresentation()`.
-- **`PrivateKey`** (`Core/PrivateKey.cs`) — wraps a `.key` (PKCS#8 DER) plus its password. Handles DER → PEM conversion and low-level `SignData` / `VerifyData` using a caller-provided `HashAlgorithmName` and `RSASignaturePadding`.
-- **`Credential`** (`Core/Credential.cs`) — composes `ICertificate` + `IPrivateKey`. At construction it calls `X509Certificate2.CreateFromPem(PemCertificate, PemPrivateKey)` once and reuses that instance for `CreatePFX()`. Signing/verifying is delegated to the `PrivateKey`. The `CredentialType` (Csd vs Fiel) is derived from the certificate, not stored.
+- **`PrivateKey`** (`Core/PrivateKey.cs`) — wraps a `.key` (PKCS#8 DER) plus its password. The constructor decrypts and imports it once into `RsaPrivateKey` (a wrong password throws there). Handles DER → PEM conversion and low-level `SignData` / `VerifyData` using a caller-provided `HashAlgorithmName` and `RSASignaturePadding`. `IDisposable`: disposing releases `RsaPrivateKey`.
+- **`Credential`** (`Core/Credential.cs`) — composes `ICertificate` + `IPrivateKey` and signs with the `RSA` the `PrivateKey` already imported: building it does **not** export the key to PEM and re-import it. The constructor only checks that the key is the certificate's pair (on a mismatch it calls `X509Certificate2.CreateFromPem`, so the exception is the one 4.0.469 threw). `PemPrivateKey` is computed on first read and cached; the certificate joined to the key is built with `CreateFromPem` on the first `CreatePFX()`. `IDisposable`: disposing also disposes the `PrivateKey` passed in, and afterwards `SignData`, `VerifyData`, `CreatePFX` and `PemPrivateKey` throw `ObjectDisposedException`. The `CredentialType` (Csd vs Fiel) is derived from the certificate, not stored.
 
 Always program against the interfaces (`ICertificate`, `IPrivateKey`, `ICredential`) — the README and public surface are built around them.
 
@@ -41,7 +47,7 @@ Note a quirk: `CreateHash` / `VerifyHash` are hard-coded to `SHA1` regardless of
 
 ### `CredentialSettings.OriginalStringPath` (the one remaining static)
 
-`GetOriginalStringByXmlString` transforms a CFDI XML into its "cadena original" via `XslCompiledTransform`. The XSLT file path is read from the static `CredentialSettings.OriginalStringPath` — callers must set this once at startup (e.g. to the SAT-provided `cadenaoriginal_4_0.xslt`). It is intentionally static because the XSLT is a deployment artifact, not per-request state. The transformer enables `EnableDocumentFunction` and `EnableScript` because the official SAT XSLT uses both.
+`GetOriginalStringByXmlString` transforms a CFDI XML into its "cadena original" via `XslCompiledTransform`. The XSLT file path is read from the static `CredentialSettings.OriginalStringPath` — callers must set this once at startup (e.g. to the SAT-provided `cadenaoriginal_4_0.xslt`). It is intentionally static because the XSLT is a deployment artifact, not per-request state. `Common/CompiledStylesheets` compiles each stylesheet location once per process (with `EnableDocumentFunction`) and shares the `XslCompiledTransform` across threads, which is thread safe once loaded; a failed load is not cached.
 
 ### Input format convention
 

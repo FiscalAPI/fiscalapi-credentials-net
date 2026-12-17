@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:nomina12="http://www.sat.gob.mx/nomina12" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/nomina12 http://www.sat.gob.mx/sitio_internet/cfd/nomina/nomina12.xsd" Version="4.0" Serie="F" Folio="&lt;normalizado&gt;" Fecha="&lt;normalizado&gt;" Sello="&lt;normalizado&gt;" NoCertificado="&lt;normalizado&gt;" Certificado="&lt;normalizado&gt;" SubTotal="111197.73" Descuento="36197.73" Moneda="MXN" Total="75000.00" TipoDeComprobante="N" Exportacion="01" MetodoPago="PUE" LugarExpedicion="06880" xmlns:cfdi="http://www.sat.gob.mx/cfd/4">
+  <cfdi:Emisor Rfc="EKU9003173C9" Nombre="ESCUELA KEMPER URGATE" RegimenFiscal="601" />
+  <cfdi:Receptor Rfc="CACX7605101P8" Nombre="XOCHILT CASAS CHAVEZ" DomicilioFiscalReceptor="36257" RegimenFiscalReceptor="605" UsoCFDI="CN01" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111505" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago de nómina" ValorUnitario="111197.73" Importe="111197.73" Descuento="36197.73" ObjetoImp="01" />
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <nomina12:Nomina Version="1.2" TipoNomina="E" FechaPago="2023-06-02" FechaInicialPago="2023-06-01" FechaFinalPago="2023-06-02" NumDiasPagados="1" TotalPercepciones="111197.73" TotalDeducciones="36197.73">
+      <nomina12:Emisor RfcPatronOrigen="EKU9003173C9" />
+      <nomina12:Receptor Curp="XEXX010101HNEXXXA4" TipoContrato="09" Sindicalizado="No" TipoRegimen="09" NumEmpleado="00002" Departamento="ADMINISTRACION" Puesto="DIRECTOR DE ADMINISTRACION" PeriodicidadPago="99" Banco="012" CuentaBancaria="1111111111" SalarioDiarioIntegrado="0" ClaveEntFed="CMX" />
+      <nomina12:Percepciones TotalSueldos="111197.73" TotalGravado="111197.73" TotalExento="0.00">
+        <nomina12:Percepcion TipoPercepcion="046" Clave="010046" Concepto="INGRESOS ASIMILADOS A SALARIOS" ImporteGravado="111197.73" ImporteExento="0.00" />
+      </nomina12:Percepciones>
+      <nomina12:Deducciones TotalOtrasDeducciones="0" TotalImpuestosRetenidos="36197.73">
+        <nomina12:Deduccion TipoDeduccion="002" Clave="020002" Concepto="ISR" Importe="36197.73" />
+      </nomina12:Deducciones>
+    </nomina12:Nomina>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

@@ -8,7 +8,7 @@ namespace Fiscalapi.Credentials.Core;
 /// <summary>
 /// Represents a wrapper for FIEL and CSD private key.
 /// </summary>
-public class PrivateKey : IPrivateKey
+public class PrivateKey : IPrivateKey, IDisposable
 {
     public PrivateKey(string fileInbase64, string passwordPhrase)
     {
@@ -101,5 +101,20 @@ public class PrivateKey : IPrivateKey
             Console.WriteLine(e.Message);
             return false;
         }
+    }
+
+    /// <summary>
+    /// Releases <see cref="RsaPrivateKey"/>; signing, verifying or exporting afterwards throws <see cref="ObjectDisposedException"/>.
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+            RsaPrivateKey.Dispose();
     }
 }

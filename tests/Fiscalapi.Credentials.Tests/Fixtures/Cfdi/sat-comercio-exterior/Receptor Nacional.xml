@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/ComercioExterior20 http://www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd"
+                  xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20"
+                  Version="4.0"
+                  Serie="Serie"
+                  Folio="Folio1"
+                  Fecha="2024-01-22T00:00:00"
+                  FormaPago="99"
+                  NoCertificado="30001000000500003416"
+                  Certificado="Omitted..."
+                  CondicionesDePago="CondicionesDePago"
+                  SubTotal="400"
+                  Moneda="USD"
+                  TipoCambio="17.199500"
+                  Total="399.95"
+                  TipoDeComprobante="I"
+                  Exportacion="02"
+                  MetodoPago="PPD"
+                  LugarExpedicion="20000"
+                  xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  Sello="Omitted...">
+	<cfdi:Emisor Rfc="EKU9003173C9"
+	             Nombre="ESCUELA KEMPER URGATE"
+	             RegimenFiscal="601"/>
+	<cfdi:Receptor Rfc="URE180429TM6"
+	               Nombre="UNIVERSIDAD ROBOTICA ESPAÑOLA"
+	               DomicilioFiscalReceptor="86991"
+	               RegimenFiscalReceptor="601"
+	               UsoCFDI="G01"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ClaveProdServ="50211503"
+		               NoIdentificacion="131494-1055"
+		               Cantidad="2"
+		               ClaveUnidad="H87"
+		               Unidad="Pieza"
+		               Descripcion="Cigarros"
+		               ValorUnitario="200.00"
+		               Importe="400.00"
+		               ObjetoImp="02">
+			<cfdi:Impuestos>
+				<cfdi:Traslados>
+					<cfdi:Traslado Base="1"
+					               Impuesto="002"
+					               TipoFactor="Tasa"
+					               TasaOCuota="0.160000"
+					               Importe="0.16"/>
+				</cfdi:Traslados>
+				<cfdi:Retenciones>
+					<cfdi:Retencion Base="1"
+					                Impuesto="001"
+					                TipoFactor="Tasa"
+					                TasaOCuota="0.100000"
+					                Importe="0.10"/>
+					<cfdi:Retencion Base="1"
+					                Impuesto="002"
+					                TipoFactor="Tasa"
+					                TasaOCuota="0.106666"
+					                Importe="0.11"/>
+				</cfdi:Retenciones>
+			</cfdi:Impuestos>
+		</cfdi:Concepto>
+	</cfdi:Conceptos>
+	<cfdi:Impuestos TotalImpuestosRetenidos="0.21"
+	                TotalImpuestosTrasladados="0.16">
+		<cfdi:Retenciones>
+			<cfdi:Retencion Impuesto="001"
+			                Importe="0.10"/>
+			<cfdi:Retencion Impuesto="002"
+			                Importe="0.11"/>
+		</cfdi:Retenciones>
+		<cfdi:Traslados>
+			<cfdi:Traslado Base="1"
+			               Impuesto="002"
+			               TipoFactor="Tasa"
+			               TasaOCuota="0.160000"
+			               Importe="0.16"/>
+		</cfdi:Traslados>
+	</cfdi:Impuestos>
+	<cfdi:Complemento>
+		<cce20:ComercioExterior Version="2.0"
+		                        ClaveDePedimento="A1"
+		                        CertificadoOrigen="0"
+		                        Incoterm="FOB"
+		                        TipoCambioUSD="17.1995"
+		                        TotalUSD="400.00">
+			<cce20:Emisor>
+				<cce20:Domicilio Calle="CALLE DEL PAPEL"
+				                 Colonia="0214"
+				                 Localidad="01"
+				                 Municipio="014"
+				                 Estado="QUE"
+				                 Pais="MEX"
+				                 CodigoPostal="76199"/>
+			</cce20:Emisor>
+			<cce20:Receptor>
+				<cce20:Domicilio Calle="CALLE DEL PAPEL"
+				                 Colonia="0214"
+				                 Localidad="01"
+				                 Municipio="014"
+				                 Estado="QUE"
+				                 Pais="MEX"
+				                 CodigoPostal="76199"/>
+			</cce20:Receptor>
+			<cce20:Mercancias>
+				<cce20:Mercancia NoIdentificacion="131494-1055"
+				                 FraccionArancelaria="2402200100"
+				                 CantidadAduana="117.64"
+				                 UnidadAduana="01"
+				                 ValorUnitarioAduana="3.40"
+				                 ValorDolares="400.00"/>
+			</cce20:Mercancias>
+		</cce20:ComercioExterior>
+		<tfd:TimbreFiscalDigital xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd"
+		                         Version="1.1"
+		                         UUID="02764d86-77c1-4843-99bf-3f271b729071"
+		                         FechaTimbrado="2024-01-22T14:16:25"
+		                         RfcProvCertif="SPR190613I52"
+		                         SelloCFD="Omitted..."
+		                         NoCertificadoSAT="30001000000500003456"
+		                         SelloSAT="Omitted..."
+		                         xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+		                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+	</cfdi:Complemento>
+</cfdi:Comprobante>

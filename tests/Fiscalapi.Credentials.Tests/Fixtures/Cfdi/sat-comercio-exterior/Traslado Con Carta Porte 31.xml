@@ -1,0 +1,167 @@
+<cfdi:Comprobante xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20"
+                  xmlns:cartaporte31="http://www.sat.gob.mx/CartaPorte31"
+                  xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/CartaPorte31 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte31.xsd http://www.sat.gob.mx/ComercioExterior20 http://www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd"
+                  Version="4.0"
+                  Serie="Serie"
+                  Folio="Folio1"
+                  Fecha="2024-07-08T10:00:00"
+                  SubTotal="0"
+                  Moneda="XXX"
+                  Total="0"
+                  TipoDeComprobante="T"
+                  Exportacion="02"
+                  LugarExpedicion="26015"
+                  NoCertificado="30001000000500003416"
+                  Certificado="Omitted..."
+                  Sello="Omitted...">
+	<cfdi:Emisor Rfc="EKU9003173C9"
+	             Nombre="ESCUELA KEMPER URGATE"
+	             RegimenFiscal="601"/>
+	<cfdi:Receptor Rfc="EKU9003173C9"
+	               Nombre="ESCUELA KEMPER URGATE"
+	               DomicilioFiscalReceptor="42501"
+	               RegimenFiscalReceptor="601"
+	               UsoCFDI="S01"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ClaveProdServ="78101800"
+		               NoIdentificacion="TR01"
+		               Cantidad="1.0"
+		               ClaveUnidad="H87"
+		               Unidad="Pieza"
+		               Descripcion="TRANSPORTE DE CARGA"
+		               ValorUnitario="0.00"
+		               Importe="0.00"
+		               ObjetoImp="01"/>
+		<cfdi:Concepto ClaveProdServ="32101622"
+		               NoIdentificacion="UT421511"
+		               Cantidad="100.00"
+		               ClaveUnidad="XBX"
+		               Descripcion="MEMORIA FLASH"
+		               ValorUnitario="0.00"
+		               Importe="0.00"
+		               ObjetoImp="01"/>
+	</cfdi:Conceptos>
+	<cfdi:Complemento>
+		<cce20:ComercioExterior Version="2.0"
+		                        ClaveDePedimento="A1"
+		                        CertificadoOrigen="0"
+		                        Incoterm="FOB"
+		                        TipoCambioUSD="18.0958"
+		                        TotalUSD="0.00">
+			<cce20:Emisor>
+				<cce20:Domicilio Calle="CALLE DEL PAPEL"
+				                 Colonia="0214"
+				                 Localidad="01"
+				                 Municipio="014"
+				                 Estado="QUE"
+				                 Pais="MEX"
+				                 CodigoPostal="76199"/>
+			</cce20:Emisor>
+			<cce20:Receptor>
+				<cce20:Domicilio Calle="ST. A"
+				                 Estado="TX"
+				                 Pais="USA"
+				                 CodigoPostal="00000"/>
+			</cce20:Receptor>
+			<cce20:Mercancias>
+				<cce20:Mercancia NoIdentificacion="UT421511"
+				                 FraccionArancelaria="2402200100"
+				                 CantidadAduana="100.00"
+				                 UnidadAduana="01"
+				                 ValorUnitarioAduana="1.00"
+				                 ValorDolares="0.00"/>
+			</cce20:Mercancias>
+		</cce20:ComercioExterior>
+		<cartaporte31:CartaPorte Version="3.1"
+		                         IdCCP="CCCBCD94-870A-4332-A52A-A52AA52AA52A"
+		                         TranspInternac="Sí"
+		                         EntradaSalidaMerc="Salida"
+		                         ViaEntradaSalida="01"
+		                         TotalDistRec="120.00"
+		                         PaisOrigenDestino="ALB">
+			<cartaporte31:RegimenesAduaneros>
+				<cartaporte31:RegimenAduaneroCCP RegimenAduanero="EXD"/>
+			</cartaporte31:RegimenesAduaneros>
+			<cartaporte31:Ubicaciones>
+				<cartaporte31:Ubicacion TipoUbicacion="Origen"
+				                        IDUbicacion="OR000001"
+				                        RFCRemitenteDestinatario="XAXX010101000"
+				                        NombreRemitenteDestinatario="Origen Nacional"
+				                        FechaHoraSalidaLlegada="2023-06-06T17:04:16">
+					<cartaporte31:Domicilio Calle="xola"
+					                        NumeroExterior="531"
+					                        Colonia="0496"
+					                        Localidad="03"
+					                        Municipio="014"
+					                        Estado="CMX"
+					                        Pais="MEX"
+					                        CodigoPostal="03100"/>
+				</cartaporte31:Ubicacion>
+				<cartaporte31:Ubicacion DistanciaRecorrida="120.00"
+				                        TipoUbicacion="Destino"
+				                        IDUbicacion="DE000001"
+				                        RFCRemitenteDestinatario="XAXX010101000"
+				                        NombreRemitenteDestinatario="Destino Nacional"
+				                        FechaHoraSalidaLlegada="2023-06-08T00:00:00">
+					<cartaporte31:Domicilio Calle="Av Coyoacan"
+					                        NumeroExterior="120"
+					                        Colonia="2624"
+					                        Localidad="03"
+					                        Municipio="014"
+					                        Estado="CMX"
+					                        Pais="MEX"
+					                        CodigoPostal="03100"/>
+				</cartaporte31:Ubicacion>
+			</cartaporte31:Ubicaciones>
+			<cartaporte31:Mercancias NumTotalMercancias="2"
+			                         PesoBrutoTotal="20.000"
+			                         UnidadPeso="KGM">
+				<cartaporte31:Mercancia TipoMateria="04"
+				                        Cantidad="1"
+				                        ClaveUnidad="XPK"
+				                        PesoEnKg="10.000"
+				                        Descripcion="Gomitas"
+				                        BienesTransp="50433238"
+				                        ValorMercancia="1200.00"
+				                        Moneda="USD"
+				                        FraccionArancelaria="2005800100"/>
+				<cartaporte31:Mercancia TipoMateria="04"
+				                        Cantidad="1"
+				                        ClaveUnidad="XPK"
+				                        PesoEnKg="10.000"
+				                        Descripcion="Pulparindo"
+				                        BienesTransp="50433238"
+				                        ValorMercancia="1000.00"
+				                        Moneda="USD"
+				                        FraccionArancelaria="2005800100"/>
+				<cartaporte31:Autotransporte PermSCT="TPAF02"
+				                             NumPermisoSCT="123456">
+					<cartaporte31:IdentificacionVehicular ConfigVehicular="C2"
+					                                      PlacaVM="555TTT"
+					                                      AnioModeloVM="2023"
+					                                      PesoBrutoVehicular="1"/>
+					<cartaporte31:Seguros AseguraRespCivil="ODISEA"
+					                      PolizaRespCivil="3456YUHNB234RT"/>
+				</cartaporte31:Autotransporte>
+			</cartaporte31:Mercancias>
+			<cartaporte31:FiguraTransporte>
+				<cartaporte31:TiposFigura TipoFigura="01"
+				                          RFCFigura="KAHO641101B39"
+				                          NumLicencia="D0908240"
+				                          NombreFigura="OSCAR KALA HAAK"/>
+			</cartaporte31:FiguraTransporte>
+		</cartaporte31:CartaPorte>
+		<tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+		                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		                         xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd"
+		                         Version="1.1"
+		                         UUID="a750c5bf-7f4e-42e6-801f-8fc95ea52b7b"
+		                         FechaTimbrado="2024-07-08T12:58:30"
+		                         RfcProvCertif="SPR190613I52"
+		                         SelloCFD="Omitted..."
+		                         NoCertificadoSAT="30001000000500003456"
+		                         SelloSAT="Omitted..."/>
+	</cfdi:Complemento>
+</cfdi:Comprobante>
