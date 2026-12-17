@@ -11,12 +11,22 @@ namespace Fiscalapi.Credentials.Core;
 /// <summary>
 /// Represents a wrapper for certificate and private key. Something like 'FIEL and CSD'
 /// </summary>
-public class Credential : ICredential
+/// <remarks>
+/// Disposing the credential also disposes the <see cref="PrivateKey"/> passed to the constructor.
+/// </remarks>
+public class Credential : ICredential, IDisposable
 {
-    //certificate and private key into X509Certificate2 object
-    private readonly X509Certificate2 certificateWithPrivateKey;
+    private readonly Lazy<string> pemPrivateKey;
 
+    // Only CreatePFX needs the certificate joined to a copy of the key, so it is built on first use.
+    private readonly Lazy<X509Certificate2> certificateWithPrivateKey;
 
+    private bool disposed;
+
+    /// <summary>
+    /// Joins a certificate with its private key. The key stays in the <see cref="RSA"/> that <paramref name="privateKey"/> already imported.
+    /// </summary>
+    /// <exception cref="CryptographicException">The private key does not match the certificate.</exception>
     public Credential(ICertificate certificate, IPrivateKey privateKey)
     {
         Certificate = certificate;
@@ -24,10 +34,13 @@ public class Credential : ICredential
         PasswordPhrase = privateKey.PasswordPhrase;
 
         PemCertificate = certificate.GetPemRepresentation();
-        PemPrivateKey = privateKey.GetPemRepresentation();
+        pemPrivateKey = new Lazy<string>(privateKey.GetPemRepresentation);
+        certificateWithPrivateKey = new Lazy<X509Certificate2>(() => X509Certificate2.CreateFromPem(PemCertificate, PemPrivateKey));
 
-        certificateWithPrivateKey = X509Certificate2.CreateFromPem(PemCertificate, PemPrivateKey);
-        
+        // A key that is not the certificate's pair goes through CreateFromPem now, so it throws the same exception as before.
+        if (!IsRsaPairOf(PemCertificate, privateKey.RsaPrivateKey))
+            _ = certificateWithPrivateKey.Value;
+
         // Default algorithm is SHA256 (for invoicing)
         SignatureAlgorithm = HashAlgorithmName.SHA256;
         
@@ -53,7 +66,17 @@ public class Credential : ICredential
 
     public string PemCertificate { get; }
 
-    public string PemPrivateKey { get; }
+    /// <summary>
+    /// PKCS#8 PEM of the private key, computed on first read.
+    /// </summary>
+    public string PemPrivateKey
+    {
+        get
+        {
+            ObjectDisposedException.ThrowIf(disposed, this);
+            return pemPrivateKey.Value;
+        }
+    }
 
     /// <summary>
     /// Signature algorithm used for signing data. Default is SHA256 (for invoicing).
@@ -67,9 +90,25 @@ public class Credential : ICredential
 
     public byte[] CreatePFX()
     {
-        var pfxBytes = certificateWithPrivateKey.Export(X509ContentType.Pfx, PasswordPhrase);
+        ObjectDisposedException.ThrowIf(disposed, this);
+
+        var pfxBytes = certificateWithPrivateKey.Value.Export(X509ContentType.Pfx, PasswordPhrase);
 
         return pfxBytes;
+    }
+
+    private static bool IsRsaPairOf(string pemCertificate, RSA privateKey)
+    {
+        using var certificate = X509Certificate2.CreateFromPem(pemCertificate);
+        using var publicKey = certificate.GetRSAPublicKey();
+        if (publicKey is null)
+            return false;
+
+        var certificateParameters = publicKey.ExportParameters(includePrivateParameters: false);
+        var keyParameters = privateKey.ExportParameters(includePrivateParameters: false);
+
+        return certificateParameters.Modulus.AsSpan().SequenceEqual(keyParameters.Modulus)
+            && certificateParameters.Exponent.AsSpan().SequenceEqual(keyParameters.Exponent);
     }
 
     private string GetCertificatePemRepresentation()
@@ -89,6 +128,8 @@ public class Credential : ICredential
     /// <returns>signed bytes</returns>
     public byte[] SignData(string toSign)
     {
+        ObjectDisposedException.ThrowIf(disposed, this);
+
         //Sing and get signed bytes array
         var signedBytes = PrivateKey.SignData(toSign, SignatureAlgorithm, SignaturePadding);
 
@@ -103,6 +144,8 @@ public class Credential : ICredential
     /// <returns>True when the signature is valid, otherwise false</returns>
     public bool VerifyData(byte[] dataToVerify, byte[] signedData)
     {
+        ObjectDisposedException.ThrowIf(disposed, this);
+
         var isValid = PrivateKey.VerifyData(dataToVerify, signedData, SignatureAlgorithm, SignaturePadding);
 
         return isValid;
@@ -234,5 +277,31 @@ public class Credential : ICredential
     {
         SignatureAlgorithm = HashAlgorithmName.SHA1;
         return this;
+    }
+
+    /// <summary>
+    /// Releases the private key: the <see cref="PrivateKey"/> passed to the constructor and the copy that <see cref="CreatePFX"/> uses.
+    /// Afterwards <see cref="SignData"/>, <see cref="VerifyData"/>, <see cref="CreatePFX"/> and <see cref="PemPrivateKey"/> throw <see cref="ObjectDisposedException"/>.
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposed)
+            return;
+
+        disposed = true;
+
+        if (!disposing)
+            return;
+
+        if (certificateWithPrivateKey.IsValueCreated)
+            certificateWithPrivateKey.Value.Dispose();
+
+        (PrivateKey as IDisposable)?.Dispose();
     }
 }

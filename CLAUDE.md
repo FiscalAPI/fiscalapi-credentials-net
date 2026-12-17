@@ -24,15 +24,15 @@ Tests live in `tests/Fiscalapi.Credentials.Tests` (xUnit, `net10.0`), excluded f
 dotnet test tests/Fiscalapi.Credentials.Tests/Fiscalapi.Credentials.Tests.csproj
 ```
 
-`Fixtures/OriginalStrings` holds the cadena original that the published 4.0.469 produced for each CFDI in `Fixtures/Cfdi`; the output of `GetOriginalStringByXmlString` must stay byte-identical to it.
+`Fixtures/OriginalStrings` holds the cadena original that the published 4.0.469 produced for each CFDI in `Fixtures/Cfdi`; the output of `GetOriginalStringByXmlString` must stay byte-identical to it. `Fixtures/Signatures` holds the SHA-256 of the 1 000 SHA256 and 1 000 SHA1 signatures (and of both PEMs) that 4.0.469 produced with the SAT test CSD in `Fixtures/Csd` (password in `CsdFixtures`); signatures must stay byte-identical too.
 
 ## Architecture
 
 The public API is three cooperating classes in `Core/`, backed by small helpers in `Common/`.
 
 - **`Certificate`** (`Core/Certificate.cs`) — wraps a `.cer` (X.509 DER) supplied as a base64 string. Internally builds an `X509Certificate2` on construction and exposes SAT-relevant metadata (`Rfc`, `Organization`, `SerialNumber`, `CertificateNumber`, `ValidFrom`/`ValidTo`, `IsFiel()`, `IsValid()`). Also converts DER → PEM via `GetPemRepresentation()`.
-- **`PrivateKey`** (`Core/PrivateKey.cs`) — wraps a `.key` (PKCS#8 DER) plus its password. Handles DER → PEM conversion and low-level `SignData` / `VerifyData` using a caller-provided `HashAlgorithmName` and `RSASignaturePadding`.
-- **`Credential`** (`Core/Credential.cs`) — composes `ICertificate` + `IPrivateKey`. At construction it calls `X509Certificate2.CreateFromPem(PemCertificate, PemPrivateKey)` once and reuses that instance for `CreatePFX()`. Signing/verifying is delegated to the `PrivateKey`. The `CredentialType` (Csd vs Fiel) is derived from the certificate, not stored.
+- **`PrivateKey`** (`Core/PrivateKey.cs`) — wraps a `.key` (PKCS#8 DER) plus its password. The constructor decrypts and imports it once into `RsaPrivateKey` (a wrong password throws there). Handles DER → PEM conversion and low-level `SignData` / `VerifyData` using a caller-provided `HashAlgorithmName` and `RSASignaturePadding`. `IDisposable`: disposing releases `RsaPrivateKey`.
+- **`Credential`** (`Core/Credential.cs`) — composes `ICertificate` + `IPrivateKey` and signs with the `RSA` the `PrivateKey` already imported: building it does **not** export the key to PEM and re-import it. The constructor only checks that the key is the certificate's pair (on a mismatch it calls `X509Certificate2.CreateFromPem`, so the exception is the one 4.0.469 threw). `PemPrivateKey` is computed on first read and cached; the certificate joined to the key is built with `CreateFromPem` on the first `CreatePFX()`. `IDisposable`: disposing also disposes the `PrivateKey` passed in, and afterwards `SignData`, `VerifyData`, `CreatePFX` and `PemPrivateKey` throw `ObjectDisposedException`. The `CredentialType` (Csd vs Fiel) is derived from the certificate, not stored.
 
 Always program against the interfaces (`ICertificate`, `IPrivateKey`, `ICredential`) — the README and public surface are built around them.
 

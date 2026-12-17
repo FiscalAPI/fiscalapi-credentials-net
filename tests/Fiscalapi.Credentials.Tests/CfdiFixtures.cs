@@ -8,8 +8,6 @@ namespace Fiscalapi.Credentials.Tests;
 /// </summary>
 internal static class CfdiFixtures
 {
-    private const string TestCsdPassword = "12345678a";
-
     private static readonly string Root = Path.Combine(AppContext.BaseDirectory, "Fixtures");
     private static readonly string CfdiFolder = Path.Combine(Root, "Cfdi");
     private static readonly string OriginalStringsFolder = Path.Combine(Root, "OriginalStrings");
@@ -31,11 +29,5 @@ internal static class CfdiFixtures
 
     public static byte[] Utf8(string value) => new UTF8Encoding(false).GetBytes(value);
 
-    public static Credential Credential()
-    {
-        var csd = Path.Combine(Root, "Csd");
-        var certificate = new Certificate(Convert.ToBase64String(File.ReadAllBytes(Path.Combine(csd, "EKU9003173C9.cer"))));
-        var privateKey = new PrivateKey(Convert.ToBase64String(File.ReadAllBytes(Path.Combine(csd, "EKU9003173C9.key"))), TestCsdPassword);
-        return new Credential(certificate, privateKey);
-    }
+    public static Credential Credential() => CsdFixtures.Credential();
 }
