@@ -4,7 +4,6 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Xml;
-using System.Xml.Xsl;
 using Fiscalapi.Credentials.Common;
 
 namespace Fiscalapi.Credentials.Core;
@@ -194,6 +193,7 @@ public class Credential : ICredential
 
     /// <summary>
     /// Transform XML documents into Pipe character in accordance with the schemes established in Mexican legislation.
+    /// The stylesheet at <see cref="CredentialSettings.OriginalStringPath"/> is compiled on first use and shared by every thread of the process.
     /// </summary>
     /// <param name="xmlAsString"> Xml file as string</param>
     /// <returns>cadena original</returns>
@@ -212,16 +212,7 @@ public class Credential : ICredential
         using var xmlReader = XmlReader.Create(stringReader);
         using var stringWriter = new Utf8StringWriter();
 
-        var xsltSettings = new XsltSettings
-        {
-            EnableDocumentFunction = true,
-            //EnableScript = true
-        };
-        var resolver = new XmlUrlResolver();
-        var transformer = new XslCompiledTransform();
-
-        transformer.Load(CredentialSettings.OriginalStringPath, xsltSettings, resolver);
-        transformer.Transform(xmlReader, null, stringWriter);
+        CompiledStylesheets.Get(CredentialSettings.OriginalStringPath).Transform(xmlReader, null, stringWriter);
         return stringWriter.ToString();
     }
 

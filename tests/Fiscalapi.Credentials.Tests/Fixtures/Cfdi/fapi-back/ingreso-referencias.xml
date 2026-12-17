@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Serie="F" Folio="&lt;normalizado&gt;" Fecha="&lt;normalizado&gt;" Sello="&lt;normalizado&gt;" FormaPago="99" NoCertificado="&lt;normalizado&gt;" Certificado="&lt;normalizado&gt;" CondicionesDePago="CondicionesDePago" SubTotal="1250.00" Moneda="MXN" Total="1450.00" TipoDeComprobante="I" Exportacion="01" MetodoPago="PPD" LugarExpedicion="20000" xmlns:cfdi="http://www.sat.gob.mx/cfd/4">
+  <cfdi:Emisor Rfc="EKU9003173C9" Nombre="ESCUELA KEMPER URGATE" RegimenFiscal="601" />
+  <cfdi:Receptor Rfc="URE180429TM6" Nombre="UNIVERSIDAD ROBOTICA ESPAÑOLA" DomicilioFiscalReceptor="86991" RegimenFiscalReceptor="601" UsoCFDI="G03" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="93141808" NoIdentificacion="ddc744e2-8d33-3fc4-f247-a2be278a0b2c" Cantidad="1" ClaveUnidad="HUR" Descripcion="Consulta Medica" ValorUnitario="1250.000000" Importe="1250.000000" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="1250.000000" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="200.000000" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="200.00">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="1250.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="200.00" />
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+</cfdi:Comprobante>

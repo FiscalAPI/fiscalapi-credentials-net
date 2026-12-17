@@ -18,7 +18,13 @@ dotnet pack  --configuration Release --output ./nupkg
 
 Publishing is handled by `.github/workflows/CICD.yml` (manual `workflow_dispatch`), which reads the version from the csproj and pushes to nuget.org with Trusted Publishing (OIDC via `NuGet/login`, no API key secret).
 
-There is **no test project** in the solution — do not claim tests pass; there is nothing to run. If you add tests, add a new test project to `fiscalapi-credentials.sln`.
+Tests live in `tests/Fiscalapi.Credentials.Tests` (xUnit, `net10.0`), excluded from the library by `DefaultItemExcludes`:
+
+```bash
+dotnet test tests/Fiscalapi.Credentials.Tests/Fiscalapi.Credentials.Tests.csproj
+```
+
+`Fixtures/OriginalStrings` holds the cadena original that the published 4.0.469 produced for each CFDI in `Fixtures/Cfdi`; the output of `GetOriginalStringByXmlString` must stay byte-identical to it.
 
 ## Architecture
 
@@ -41,7 +47,7 @@ Note a quirk: `CreateHash` / `VerifyHash` are hard-coded to `SHA1` regardless of
 
 ### `CredentialSettings.OriginalStringPath` (the one remaining static)
 
-`GetOriginalStringByXmlString` transforms a CFDI XML into its "cadena original" via `XslCompiledTransform`. The XSLT file path is read from the static `CredentialSettings.OriginalStringPath` — callers must set this once at startup (e.g. to the SAT-provided `cadenaoriginal_4_0.xslt`). It is intentionally static because the XSLT is a deployment artifact, not per-request state. The transformer enables `EnableDocumentFunction` and `EnableScript` because the official SAT XSLT uses both.
+`GetOriginalStringByXmlString` transforms a CFDI XML into its "cadena original" via `XslCompiledTransform`. The XSLT file path is read from the static `CredentialSettings.OriginalStringPath` — callers must set this once at startup (e.g. to the SAT-provided `cadenaoriginal_4_0.xslt`). It is intentionally static because the XSLT is a deployment artifact, not per-request state. `Common/CompiledStylesheets` compiles each stylesheet location once per process (with `EnableDocumentFunction`) and shares the `XslCompiledTransform` across threads, which is thread safe once loaded; a failed load is not cached.
 
 ### Input format convention
 

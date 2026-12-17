@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/ComercioExterior20 http://www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd"
+                  xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20"
+                  Version="4.0"
+                  Serie="Serie"
+                  Folio="Folio1"
+                  Fecha="2024-02-09T00:00:00"
+                  SubTotal="0"
+                  Moneda="USD"
+                  TipoCambio="17.0398"
+                  Total="0.00"
+                  TipoDeComprobante="T"
+                  Exportacion="02"
+                  LugarExpedicion="03330"
+                  xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  NoCertificado="30001000000500003416"
+                  Certificado="Omitted..."
+                  Sello="Omitted...">
+	<cfdi:Emisor Rfc="EKU9003173C9"
+	             Nombre="ESCUELA KEMPER URGATE"
+	             RegimenFiscal="601"/>
+	<cfdi:Receptor Rfc="EKU9003173C9"
+	               Nombre="ESCUELA KEMPER URGATE"
+	               DomicilioFiscalReceptor="42501"
+	               RegimenFiscalReceptor="601"
+	               UsoCFDI="S01"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ClaveProdServ="50211503"
+		               NoIdentificacion="131494-1055"
+		               Cantidad="1.0"
+		               ClaveUnidad="H87"
+		               Unidad="Pieza"
+		               Descripcion="Descripción"
+		               ValorUnitario="0.00"
+		               Importe="0.00"
+		               ObjetoImp="01"/>
+	</cfdi:Conceptos>
+	<cfdi:Complemento>
+		<cce20:ComercioExterior Version="2.0"
+		                        MotivoTraslado="02"
+		                        ClaveDePedimento="A1"
+		                        CertificadoOrigen="0"
+		                        Incoterm="FCA"
+		                        TipoCambioUSD="17.0398"
+		                        TotalUSD="22.64">
+			<cce20:Emisor>
+				<cce20:Domicilio Calle="CALLE DEL PAPEL"
+				                 Colonia="0214"
+				                 Localidad="01"
+				                 Municipio="014"
+				                 Estado="QUE"
+				                 Pais="MEX"
+				                 CodigoPostal="76199"/>
+			</cce20:Emisor>
+			<cce20:Receptor>
+				<cce20:Domicilio Calle="SW Street."
+				                 NumeroExterior="12345"
+				                 Localidad="Oregon"
+				                 Estado="OR"
+				                 Pais="USA"
+				                 CodigoPostal="12345"/>
+			</cce20:Receptor>
+			<cce20:Destinatario NumRegIdTrib="123456789"
+			                    Nombre="EKU9003173C9">
+				<cce20:Domicilio Calle="SW Street."
+				                 NumeroExterior="12345"
+				                 Localidad="Oregon"
+				                 Estado="OR"
+				                 Pais="USA"
+				                 CodigoPostal="12345"/>
+			</cce20:Destinatario>
+			<cce20:Mercancias>
+				<cce20:Mercancia NoIdentificacion="131494-1055"
+				                 FraccionArancelaria="0101210100"
+				                 CantidadAduana="1"
+				                 UnidadAduana="07"
+				                 ValorUnitarioAduana="22.64"
+				                 ValorDolares="22.64"/>
+			</cce20:Mercancias>
+		</cce20:ComercioExterior>
+		<tfd:TimbreFiscalDigital xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd"
+		                         Version="1.1"
+		                         UUID="e6dc791c-367f-45e4-a8b9-2c092c59f6ec"
+		                         FechaTimbrado="2024-02-09T11:45:40"
+		                         RfcProvCertif="SPR190613I52"
+		                         SelloCFD="Omitted..."
+		                         NoCertificadoSAT="30001000000500003456"
+		                         SelloSAT="Omitted..."
+		                         xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+		                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+	</cfdi:Complemento>
+</cfdi:Comprobante>

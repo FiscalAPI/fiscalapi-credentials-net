@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/CartaPorte31 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte31.xsd"
+                  xmlns:cartaporte31="http://www.sat.gob.mx/CartaPorte31"
+                  Version="4.0"
+                  Serie="SerieCCP31"
+                  Folio="CP3.1"
+                  Fecha="2024-06-24T00:00:55"
+                  Sello="Omited..."
+                  FormaPago="01"
+                  NoCertificado="30001000000500003416"
+                  Certificado="Omited..."
+                  SubTotal="100.00"
+                  Moneda="MXN"
+                  Total="100.00"
+                  TipoDeComprobante="I"
+                  Exportacion="01"
+                  MetodoPago="PUE"
+                  LugarExpedicion="42501"
+                  xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<cfdi:Emisor Rfc="EKU9003173C9"
+	             RegimenFiscal="601"
+	             Nombre="ESCUELA KEMPER URGATE"/>
+	<cfdi:Receptor Rfc="EKU9003173C9"
+	               Nombre="ESCUELA KEMPER URGATE"
+	               DomicilioFiscalReceptor="42501"
+	               RegimenFiscalReceptor="601"
+	               UsoCFDI="S01"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ClaveProdServ="78101800"
+		               NoIdentificacion="UT421511"
+		               Cantidad="1"
+		               ClaveUnidad="H87"
+		               Unidad="Pieza"
+		               Descripcion="Transporte de carga por carretera"
+		               ValorUnitario="100.00"
+		               Importe="100.00"
+		               ObjetoImp="01"/>
+	</cfdi:Conceptos>
+	<cfdi:Complemento>
+		<cartaporte31:CartaPorte ViaEntradaSalida="01"
+		                         RegistroISTMO="Sí"
+		                         EntradaSalidaMerc="Salida"
+		                         PaisOrigenDestino="USA"
+		                         UbicacionPoloOrigen="01"
+		                         UbicacionPoloDestino="01"
+		                         Version="3.1"
+		                         IdCCP="CCCBCD94-870A-4332-A52A-A52AA52AA52A"
+		                         TranspInternac="Sí"
+		                         TotalDistRec="1">
+			<cartaporte31:RegimenesAduaneros>
+				<cartaporte31:RegimenAduaneroCCP RegimenAduanero="EXD"/>
+			</cartaporte31:RegimenesAduaneros>
+			<cartaporte31:Ubicaciones>
+				<cartaporte31:Ubicacion IDUbicacion="OR101010"
+				                        TipoUbicacion="Origen"
+				                        RFCRemitenteDestinatario="XEXX010101000"
+				                        NumRegIdTrib="01010101"
+				                        ResidenciaFiscal="USA"
+				                        FechaHoraSalidaLlegada="2023-08-01T00:00:01">
+					<cartaporte31:Domicilio Calle="ST"
+					                        NumeroExterior="214"
+					                        Colonia="N/A"
+					                        Referencia="WHITE HOUSE"
+					                        Municipio="N/A"
+					                        Estado="TX"
+					                        Pais="USA"
+					                        CodigoPostal="N/A"/>
+				</cartaporte31:Ubicacion>
+				<cartaporte31:Ubicacion IDUbicacion="DE202020"
+				                        TipoUbicacion="Destino"
+				                        RFCRemitenteDestinatario="XEXX010101000"
+				                        NumRegIdTrib="01010101"
+				                        ResidenciaFiscal="USA"
+				                        FechaHoraSalidaLlegada="2023-08-01T00:00:01"
+				                        DistanciaRecorrida="1">
+					<cartaporte31:Domicilio Calle="ST"
+					                        NumeroExterior="214"
+					                        Colonia="N/A"
+					                        Referencia="WHITE HOUSE"
+					                        Municipio="N/A"
+					                        Estado="TX"
+					                        Pais="USA"
+					                        CodigoPostal="N/A"/>
+				</cartaporte31:Ubicacion>
+			</cartaporte31:Ubicaciones>
+			<cartaporte31:Mercancias PesoBrutoTotal="1.0"
+			                         UnidadPeso="XBX"
+			                         NumTotalMercancias="1"
+			                         LogisticaInversaRecoleccionDevolucion="Sí">
+				<cartaporte31:Mercancia FraccionArancelaria="6309000100"
+				                        TipoMateria="05"
+				                        DescripcionMateria="otramateria"
+				                        BienesTransp="11121900"
+				                        Descripcion="Accesorios de equipo de telefonía"
+				                        Cantidad="1.0"
+				                        ClaveUnidad="XBX"
+				                        MaterialPeligroso="No"
+				                        PesoEnKg="1"
+				                        DenominacionGenericaProd="DenominacionGenericaProd1"
+				                        DenominacionDistintivaProd="DenominacionDistintivaProd1"
+				                        Fabricante="Fabricante1"
+				                        FechaCaducidad="2003-04-02"
+				                        LoteMedicamento="LoteMedic1"
+				                        FormaFarmaceutica="01"
+				                        CondicionesEspTransp="01"
+				                        RegistroSanitarioFolioAutorizacion="RegistroSanita1">
+					<cartaporte31:CantidadTransporta Cantidad="1"
+					                                 IDOrigen="OR101010"
+					                                 IDDestino="DE202020"/>
+				</cartaporte31:Mercancia>
+				<cartaporte31:Autotransporte PermSCT="TPAF01"
+				                             NumPermisoSCT="NumPermisoSCT1">
+					<cartaporte31:IdentificacionVehicular ConfigVehicular="VL"
+					                                      PesoBrutoVehicular="1"
+					                                      PlacaVM="plac892"
+					                                      AnioModeloVM="2020"/>
+					<cartaporte31:Seguros AseguraRespCivil="AseguraRespCivil"
+					                      PolizaRespCivil="123456789"/>
+					<cartaporte31:Remolques>
+						<cartaporte31:Remolque SubTipoRem="CTR004"
+						                       Placa="VL45K98"/>
+					</cartaporte31:Remolques>
+				</cartaporte31:Autotransporte>
+			</cartaporte31:Mercancias>
+			<cartaporte31:FiguraTransporte>
+				<cartaporte31:TiposFigura TipoFigura="01"
+				                          RFCFigura="EKU9003173C9"
+				                          NumLicencia="NumLicencia1"
+				                          NombreFigura="NombreFigura1">
+					<cartaporte31:Domicilio Calle="ST"
+					                        NumeroExterior="214"
+					                        Colonia="N/A"
+					                        Referencia="WHITE HOUSE"
+					                        Municipio="N/A"
+					                        Estado="TX"
+					                        Pais="USA"
+					                        CodigoPostal="N/A"/>
+				</cartaporte31:TiposFigura>
+			</cartaporte31:FiguraTransporte>
+		</cartaporte31:CartaPorte>
+		<tfd:TimbreFiscalDigital xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd"
+		                         Version="1.1"
+		                         UUID="3db92d5f-fd73-47a7-b3e4-50b29b65422c"
+		                         FechaTimbrado="2024-06-24T10:51:44"
+		                         RfcProvCertif="SPR190613I52"
+		                         SelloCFD="Omited..."
+		                         NoCertificadoSAT="30001000000500003456"
+		                         SelloSAT="Omited..."
+		                         xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+		                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+	</cfdi:Complemento>
+</cfdi:Comprobante>

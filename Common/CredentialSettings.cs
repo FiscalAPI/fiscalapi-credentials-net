@@ -7,6 +7,7 @@ public static class CredentialSettings
 
     /// <summary>
     /// Path of the CadenaOriginal.xslt file to do XML data transformation using an XSLT stylesheet.
+    /// Each path is read and compiled once per process: changes to its files after the first use are not picked up.
     /// </summary>
     public static string? OriginalStringPath { get; set; }
 }

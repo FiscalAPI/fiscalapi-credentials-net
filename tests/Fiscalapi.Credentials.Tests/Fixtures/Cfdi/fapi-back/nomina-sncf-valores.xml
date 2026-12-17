@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:nomina12="http://www.sat.gob.mx/nomina12" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/nomina12 http://www.sat.gob.mx/sitio_internet/cfd/nomina/nomina12.xsd" Version="4.0" Serie="F" Folio="&lt;normalizado&gt;" Fecha="&lt;normalizado&gt;" Sello="&lt;normalizado&gt;" NoCertificado="&lt;normalizado&gt;" Certificado="&lt;normalizado&gt;" SubTotal="24822.20" Descuento="4844.20" Moneda="MXN" Total="19978.00" TipoDeComprobante="N" Exportacion="01" MetodoPago="PUE" LugarExpedicion="39074" xmlns:cfdi="http://www.sat.gob.mx/cfd/4">
+  <cfdi:Emisor Rfc="OÑO120726RX3" Nombre="ORGANICOS ÑAVEZ OSORIO" RegimenFiscal="601" />
+  <cfdi:Receptor Rfc="CACX7605101P8" Nombre="XOCHILT CASAS CHAVEZ" DomicilioFiscalReceptor="36257" RegimenFiscalReceptor="605" UsoCFDI="CN01" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111505" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago de nómina" ValorUnitario="24822.20" Importe="24822.20" Descuento="4844.20" ObjetoImp="01" />
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <nomina12:Nomina Version="1.2" TipoNomina="O" FechaPago="2023-05-16" FechaInicialPago="2023-05-01" FechaFinalPago="2023-05-16" NumDiasPagados="15" TotalPercepciones="24822.20" TotalDeducciones="4844.20" TotalOtrosPagos="0.00">
+      <nomina12:Emisor RegistroPatronal="27112029">
+        <nomina12:EntidadSNCF OrigenRecurso="IP" />
+      </nomina12:Emisor>
+      <nomina12:Receptor Curp="XEXX010101HNEXXXA4" NumSeguridadSocial="80997742673" FechaInicioRelLaboral="2021-09-01" Antigüedad="P88W" TipoContrato="01" TipoRegimen="02" NumEmpleado="273" RiesgoPuesto="1" PeriodicidadPago="04" SalarioDiarioIntegrado="221.48" ClaveEntFed="GRO" />
+      <nomina12:Percepciones TotalSueldos="24822.20" TotalGravado="24822.20" TotalExento="0.0">
+        <nomina12:Percepcion TipoPercepcion="001" Clave="P001" Concepto="Sueldos, Salarios Rayas y Jornales" ImporteGravado="3322.20" ImporteExento="0.0" />
+        <nomina12:Percepcion TipoPercepcion="038" Clave="P540" Concepto="Compensacion" ImporteGravado="100.0" ImporteExento="0.0" />
+        <nomina12:Percepcion TipoPercepcion="038" Clave="P550" Concepto="Compensación Garantizada Extraordinaria" ImporteGravado="2200.0" ImporteExento="0.0" />
+        <nomina12:Percepcion TipoPercepcion="038" Clave="P530" Concepto="Servicio Extraordinario" ImporteGravado="200.0" ImporteExento="0.0" />
+        <nomina12:Percepcion TipoPercepcion="001" Clave="P506" Concepto="Otras Prestaciones" ImporteGravado="1500.0" ImporteExento="0.0" />
+        <nomina12:Percepcion TipoPercepcion="001" Clave="P505" Concepto="Remuneración al Desempeño Legislativo" ImporteGravado="17500.0" ImporteExento="0.0" />
+      </nomina12:Percepciones>
+      <nomina12:Deducciones TotalOtrasDeducciones="127.59" TotalImpuestosRetenidos="4716.61">
+        <nomina12:Deduccion TipoDeduccion="002" Clave="D002" Concepto="ISR" Importe="4716.61" />
+        <nomina12:Deduccion TipoDeduccion="004" Clave="D525" Concepto="Redondeo" Importe="0.81" />
+        <nomina12:Deduccion TipoDeduccion="001" Clave="D510" Concepto="Cuota Trabajador ISSSTE" Importe="126.78" />
+      </nomina12:Deducciones>
+      <nomina12:OtrosPagos>
+        <nomina12:OtroPago TipoOtroPago="002" Clave="o002" Concepto="Subsidio para el empleo efectivamente entregado al trabajador" Importe="0.0">
+          <nomina12:SubsidioAlEmpleo SubsidioCausado="0.0" />
+        </nomina12:OtroPago>
+      </nomina12:OtrosPagos>
+    </nomina12:Nomina>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

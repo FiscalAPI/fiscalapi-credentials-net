@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/CartaPorte31 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte31.xsd"
+                  xmlns:cartaporte31="http://www.sat.gob.mx/CartaPorte31"
+                  Version="4.0"
+                  Serie="Serie"
+                  Folio="Folio"
+                  Fecha="2024-06-24T00:00:55"
+                  FormaPago="01"
+                  MetodoPago="PUE"
+                  SubTotal="100.00"
+                  Moneda="MXN"
+                  Total="100.00"
+                  TipoDeComprobante="I"
+                  Exportacion="01"
+                  LugarExpedicion="42501"
+                  xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  NoCertificado="30001000000500003416"
+                  Certificado="Omited..."
+                  Sello="Omited...">
+	<cfdi:Emisor Rfc="EKU9003173C9"
+	             Nombre="ESCUELA KEMPER URGATE"
+	             RegimenFiscal="601"/>
+	<cfdi:Receptor Rfc="EKU9003173C9"
+	               Nombre="ESCUELA KEMPER URGATE"
+	               DomicilioFiscalReceptor="42501"
+	               RegimenFiscalReceptor="601"
+	               UsoCFDI="S01"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ClaveProdServ="78101800"
+		               NoIdentificacion="UT421511"
+		               Cantidad="1"
+		               ClaveUnidad="H87"
+		               Unidad="Pieza"
+		               Descripcion="Transporte de carga por carretera"
+		               ValorUnitario="100.00"
+		               Importe="100.00"
+		               ObjetoImp="01"/>
+	</cfdi:Conceptos>
+	<cfdi:Complemento>
+		<cartaporte31:CartaPorte Version="3.1"
+		                         IdCCP="CCCBCD94-870A-4332-A52A-A52AA52AA52A"
+		                         TranspInternac="Sí"
+		                         TotalDistRec="500"
+		                         RegistroISTMO="Sí"
+		                         UbicacionPoloOrigen="01"
+		                         UbicacionPoloDestino="01"
+		                         EntradaSalidaMerc="Entrada"
+		                         PaisOrigenDestino="AFG"
+		                         ViaEntradaSalida="04">
+			<cartaporte31:RegimenesAduaneros>
+				<cartaporte31:RegimenAduaneroCCP RegimenAduanero="IMD"/>
+			</cartaporte31:RegimenesAduaneros>
+			<cartaporte31:Ubicaciones>
+				<cartaporte31:Ubicacion TipoUbicacion="Origen"
+				                        IDUbicacion="OR101010"
+				                        RFCRemitenteDestinatario="EKU9003173C9"
+				                        NombreRemitenteDestinatario="NombreRemitenteDestinatario1"
+				                        FechaHoraSalidaLlegada="2023-08-01T00:00:00"
+				                        TipoEstacion="01"
+				                        NumEstacion="Q0736"
+				                        NombreEstacion="SANTO NINO">
+					<cartaporte31:Domicilio Calle="Calle1"
+					                        NumeroExterior="211"
+					                        NumeroInterior="212"
+					                        Colonia="1957"
+					                        Localidad="13"
+					                        Referencia="casa blanca"
+					                        Municipio="011"
+					                        Estado="CMX"
+					                        Pais="MEX"
+					                        CodigoPostal="13250"/>
+				</cartaporte31:Ubicacion>
+				<cartaporte31:Ubicacion TipoUbicacion="Destino"
+				                        IDUbicacion="DE202021"
+				                        RFCRemitenteDestinatario="EKU9003173C9"
+				                        NombreRemitenteDestinatario="NombreRemitenteDestinatario2"
+				                        FechaHoraSalidaLlegada="2023-08-01T01:00:01"
+				                        TipoEstacion="02"
+				                        DistanciaRecorrida="100.00"
+				                        NumEstacion="SC283"
+				                        NombreEstacion="HUAXTITLA"/>
+				<cartaporte31:Ubicacion TipoUbicacion="Destino"
+				                        IDUbicacion="DE202022"
+				                        RFCRemitenteDestinatario="EKU9003173C9"
+				                        NombreRemitenteDestinatario="NombreRemitenteDestinatario2"
+				                        FechaHoraSalidaLlegada="2023-08-01T02:00:01"
+				                        TipoEstacion="02"
+				                        DistanciaRecorrida="100.00"
+				                        NumEstacion="TG0"
+				                        NombreEstacion="NAVOJOA"/>
+				<cartaporte31:Ubicacion TipoUbicacion="Destino"
+				                        IDUbicacion="DE202023"
+				                        RFCRemitenteDestinatario="EKU9003173C9"
+				                        NombreRemitenteDestinatario="NombreRemitenteDestinatario2"
+				                        FechaHoraSalidaLlegada="2023-08-01T03:00:01"
+				                        TipoEstacion="02"
+				                        DistanciaRecorrida="100.00"
+				                        NumEstacion="E0029"
+				                        NombreEstacion="TRES JAGUEYES"/>
+				<cartaporte31:Ubicacion TipoUbicacion="Destino"
+				                        IDUbicacion="DE202024"
+				                        RFCRemitenteDestinatario="EKU9003173C9"
+				                        NombreRemitenteDestinatario="NombreRemitenteDestinatario2"
+				                        FechaHoraSalidaLlegada="2023-08-01T04:00:01"
+				                        TipoEstacion="02"
+				                        DistanciaRecorrida="100.00"
+				                        NumEstacion="TI032"
+				                        NombreEstacion="NAVOLATO"/>
+				<cartaporte31:Ubicacion TipoUbicacion="Destino"
+				                        IDUbicacion="DE202025"
+				                        RFCRemitenteDestinatario="EKU9003173C9"
+				                        NombreRemitenteDestinatario="NombreRemitenteDestinatario2"
+				                        FechaHoraSalidaLlegada="2023-08-01T05:00:01"
+				                        TipoEstacion="03"
+				                        DistanciaRecorrida="100.00"
+				                        NumEstacion="JM047"
+				                        NombreEstacion="HUEHUETOCA">
+					<cartaporte31:Domicilio Calle="Calle2"
+					                        NumeroExterior="214"
+					                        NumeroInterior="215"
+					                        Colonia="0347"
+					                        Localidad="23"
+					                        Referencia="casa negra"
+					                        Municipio="004"
+					                        Estado="COA"
+					                        Pais="MEX"
+					                        CodigoPostal="25350"/>
+				</cartaporte31:Ubicacion>
+			</cartaporte31:Ubicaciones>
+			<cartaporte31:Mercancias PesoBrutoTotal="1.0"
+			                         PesoNetoTotal="10"
+			                         UnidadPeso="XBX"
+			                         NumTotalMercancias="1">
+				<cartaporte31:Mercancia BienesTransp="11121900"
+				                        DescripcionMateria="otramateria"
+				                        TipoMateria="05"
+				                        Descripcion="Accesorios de equipo de telefonía"
+				                        Cantidad="1.0"
+				                        ClaveUnidad="XBX"
+				                        MaterialPeligroso="No"
+				                        DenominacionGenericaProd="DenominacionGenericaProd1"
+				                        DenominacionDistintivaProd="DenominacionDistintivaProd1"
+				                        Fabricante="Fabricante1"
+				                        FechaCaducidad="2028-01-01"
+				                        LoteMedicamento="LoteMedic1"
+				                        RegistroSanitarioFolioAutorizacion="RegistroSanita1"
+				                        PesoEnKg="1">
+					<cartaporte31:DocumentacionAduanera TipoDocumento="01"
+					                                    NumPedimento="23  43  0472  8000448"
+					                                    RFCImpo="EKU9003173C9"/>
+					<cartaporte31:CantidadTransporta Cantidad="1"
+					                                 IDOrigen="OR101010"
+					                                 IDDestino="DE202025"/>
+				</cartaporte31:Mercancia>
+				<cartaporte31:TransporteFerroviario TipoDeServicio="TS01"
+				                                    TipoDeTrafico="TT01">
+					<cartaporte31:DerechosDePaso TipoDerechoDePaso="CDP114"
+					                             KilometrajePagado="100"/>
+					<cartaporte31:Carro TipoCarro="TC08"
+					                    MatriculaCarro="A00012"
+					                    GuiaCarro="123ASD"
+					                    ToneladasNetasCarro="10"/>
+				</cartaporte31:TransporteFerroviario>
+			</cartaporte31:Mercancias>
+			<cartaporte31:FiguraTransporte>
+				<cartaporte31:TiposFigura TipoFigura="02"
+				                          RFCFigura="EKU9003173C9"
+				                          NombreFigura="NombreFigura">
+					<cartaporte31:PartesTransporte ParteTransporte="PT02"/>
+					<cartaporte31:Domicilio Calle="calle"
+					                        NumeroExterior="211"
+					                        Colonia="0814"
+					                        Localidad="01"
+					                        Referencia="casa blanca"
+					                        Municipio="010"
+					                        Estado="ZAC"
+					                        Pais="MEX"
+					                        CodigoPostal="99080"/>
+				</cartaporte31:TiposFigura>
+			</cartaporte31:FiguraTransporte>
+		</cartaporte31:CartaPorte>
+		<tfd:TimbreFiscalDigital xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd"
+		                         Version="1.1"
+		                         UUID="dcbb20e9-6f94-41da-99ba-6d168027138f"
+		                         FechaTimbrado="2024-06-24T10:09:08"
+		                         RfcProvCertif="SPR190613I52"
+		                         SelloCFD="Omited..."
+		                         NoCertificadoSAT="30001000000500003456"
+		                         SelloSAT="Omited..."
+		                         xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+		                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+	</cfdi:Complemento>
+</cfdi:Comprobante>

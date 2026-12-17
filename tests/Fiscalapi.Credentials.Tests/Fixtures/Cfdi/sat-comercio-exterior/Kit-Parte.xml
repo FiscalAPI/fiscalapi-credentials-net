@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/ComercioExterior20 http://www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd"
+                  xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20"
+                  Version="4.0"
+                  Serie="Serie"
+                  Folio="Folio1"
+                  Fecha="2024-01-12T00:00:00"
+                  Sello="Omitted..."
+                  FormaPago="01"
+                  NoCertificado="30001000000500003416"
+                  Certificado="Omitted..."
+                  CondicionesDePago="CondicionesDePago"
+                  SubTotal="400"
+                  Moneda="MXN"
+                  TipoCambio="1"
+                  Total="400"
+                  TipoDeComprobante="I"
+                  Exportacion="02"
+                  MetodoPago="PUE"
+                  LugarExpedicion="20000"
+                  xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<cfdi:Emisor Rfc="EKU9003173C9"
+	             Nombre="ESCUELA KEMPER URGATE"
+	             RegimenFiscal="601"/>
+	<cfdi:Receptor Rfc="XEXX010101000"
+	               Nombre="U.S. &amp; SW"
+	               DomicilioFiscalReceptor="20000"
+	               ResidenciaFiscal="USA"
+	               NumRegIdTrib="123456789"
+	               RegimenFiscalReceptor="616"
+	               UsoCFDI="CP01"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ClaveProdServ="51241200"
+		               NoIdentificacion="131494-1055"
+		               Cantidad="1.0"
+		               ClaveUnidad="H87"
+		               Unidad="Pieza"
+		               Descripcion="FORMULA MAGISTRAL"
+		               ValorUnitario="200.00"
+		               Importe="200.00"
+		               ObjetoImp="01">
+			<cfdi:Parte ClaveProdServ="51241200"
+			            NoIdentificacion="IM050"
+			            Cantidad="1.0"
+			            Unidad="PIEZA"
+			            Descripcion="25311FM00239 (LUARIL ETER SULFATO DE SODIO VEHICULO CBP 300ML), ACEITE AJONJOLI 150CC, ACEITE DE ALMENDRAS DULCES 150CC, TALCO 10GR, OXIDO DE ZINC 10GR."
+			            ValorUnitario="736.89"
+			            Importe="736.89"/>
+		</cfdi:Concepto>
+		<cfdi:Concepto ClaveProdServ="51241200"
+		               NoIdentificacion="131494-1055"
+		               Cantidad="1.0"
+		               ClaveUnidad="H87"
+		               Unidad="Pieza"
+		               Descripcion="FORMULA MAGISTRAL"
+		               ValorUnitario="200.00"
+		               Importe="200.00"
+		               ObjetoImp="01">
+			<cfdi:Parte ClaveProdServ="51241200"
+			            NoIdentificacion="IM020"
+			            Cantidad="1.0"
+			            Unidad="PIEZA"
+			            Descripcion="25311FM00114 CREMA FUNGICIDA 35ML (ACIDO UNDECILENICO, ARBOL DEL TE VEHICULO EMOLIENTE)"
+			            ValorUnitario="172.50"
+			            Importe="172.50"/>
+		</cfdi:Concepto>
+	</cfdi:Conceptos>
+	<cfdi:Complemento>
+		<cce20:ComercioExterior Version="2.0"
+		                        ClaveDePedimento="A1"
+		                        CertificadoOrigen="0"
+		                        Incoterm="FOB"
+		                        TipoCambioUSD="16.9912"
+		                        TotalUSD="20.00">
+			<cce20:Emisor>
+				<cce20:Domicilio Calle="CALLE DEL PAPEL"
+				                 Colonia="0214"
+				                 Localidad="01"
+				                 Municipio="014"
+				                 Estado="QUE"
+				                 Pais="MEX"
+				                 CodigoPostal="76199"/>
+			</cce20:Emisor>
+			<cce20:Receptor NumRegIdTrib="123456789">
+				<cce20:Domicilio Calle="ST. A"
+				                 Estado="TX"
+				                 Pais="USA"
+				                 CodigoPostal="00000"/>
+			</cce20:Receptor>
+			<cce20:Mercancias>
+				<cce20:Mercancia NoIdentificacion="131494-1055"
+				                 FraccionArancelaria="2402200100"
+				                 CantidadAduana="2"
+				                 UnidadAduana="01"
+				                 ValorUnitarioAduana="10.00"
+				                 ValorDolares="20.00"/>
+			</cce20:Mercancias>
+		</cce20:ComercioExterior>
+		<tfd:TimbreFiscalDigital xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd"
+		                         Version="1.1"
+		                         UUID="39750fad-52e1-46d3-8bab-eed2f5d3c4a6"
+		                         FechaTimbrado="2024-01-12T14:15:01"
+		                         RfcProvCertif="SPR190613I52"
+		                         SelloCFD="Omitted..."
+		                         NoCertificadoSAT="30001000000500003456"
+		                         SelloSAT="Omitted..."
+		                         xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+		                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+	</cfdi:Complemento>
+</cfdi:Comprobante>

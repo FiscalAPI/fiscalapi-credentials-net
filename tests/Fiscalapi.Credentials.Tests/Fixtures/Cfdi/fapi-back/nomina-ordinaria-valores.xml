@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:nomina12="http://www.sat.gob.mx/nomina12" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/nomina12 http://www.sat.gob.mx/sitio_internet/cfd/nomina/nomina12.xsd" Version="4.0" Serie="CN" Folio="&lt;normalizado&gt;" Fecha="&lt;normalizado&gt;" Sello="&lt;normalizado&gt;" NoCertificado="&lt;normalizado&gt;" Certificado="&lt;normalizado&gt;" SubTotal="117408.96" Descuento="42821.48" Moneda="MXN" Total="74587.48" TipoDeComprobante="N" Exportacion="01" MetodoPago="PUE" LugarExpedicion="20000" xmlns:cfdi="http://www.sat.gob.mx/cfd/4">
+  <cfdi:Emisor Rfc="EKU9003173C9" Nombre="ESCUELA KEMPER URGATE" RegimenFiscal="601" />
+  <cfdi:Receptor Rfc="FUNK671228PH6" Nombre="KARLA FUENTE NOLASCO" DomicilioFiscalReceptor="01160" RegimenFiscalReceptor="605" UsoCFDI="CN01" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111505" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago de nómina" ValorUnitario="117408.96" Importe="117408.96" Descuento="42821.48" ObjetoImp="01" />
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <nomina12:Nomina Version="1.2" TipoNomina="O" FechaPago="2025-08-30" FechaInicialPago="2025-07-31" FechaFinalPago="2025-08-30" NumDiasPagados="30" TotalPercepciones="117408.96" TotalDeducciones="42821.48" TotalOtrosPagos="0.00">
+      <nomina12:Emisor RegistroPatronal="B5510768108" />
+      <nomina12:Receptor Curp="XEXX010101MNEXXXA8" NumSeguridadSocial="04078873454" FechaInicioRelLaboral="2024-08-18" Antigüedad="P54W" TipoContrato="01" TipoRegimen="02" NumEmpleado="123456789" Departamento="GenAI" Puesto="Sr Software Engineer" RiesgoPuesto="1" PeriodicidadPago="05" Banco="012" SalarioBaseCotApor="2828.50" SalarioDiarioIntegrado="0.00" ClaveEntFed="JAL" />
+      <nomina12:Percepciones TotalSueldos="117408.96" TotalGravado="109557.50" TotalExento="7851.46">
+        <nomina12:Percepcion TipoPercepcion="001" Clave="1003" Concepto="Sueldo Nominal" ImporteGravado="95030.00" ImporteExento="0.00" />
+        <nomina12:Percepcion TipoPercepcion="005" Clave="5913" Concepto="Fondo de Ahorro Aportación Patrón" ImporteGravado="0.00" ImporteExento="4412.46" />
+        <nomina12:Percepcion TipoPercepcion="038" Clave="1885" Concepto="Bono Ingles" ImporteGravado="14254.50" ImporteExento="0.00" />
+        <nomina12:Percepcion TipoPercepcion="029" Clave="1941" Concepto="Vales Despensa" ImporteGravado="0.00" ImporteExento="3439.00" />
+        <nomina12:Percepcion TipoPercepcion="038" Clave="1824" Concepto="Herramientas Teletrabajo (telecom y prop. electri)" ImporteGravado="273.00" ImporteExento="0.00" />
+      </nomina12:Percepciones>
+      <nomina12:Deducciones TotalOtrasDeducciones="15175.96" TotalImpuestosRetenidos="27645.52">
+        <nomina12:Deduccion TipoDeduccion="002" Clave="5003" Concepto="ISR Causado" Importe="27645.52" />
+        <nomina12:Deduccion TipoDeduccion="004" Clave="5910" Concepto="Fondo de ahorro Empleado Inversión" Importe="4412.46" />
+        <nomina12:Deduccion TipoDeduccion="004" Clave="5914" Concepto="Fondo de Ahorro Patrón Inversión" Importe="4412.46" />
+        <nomina12:Deduccion TipoDeduccion="004" Clave="1966" Concepto="Contribución póliza exceso GMM" Importe="519.91" />
+        <nomina12:Deduccion TipoDeduccion="004" Clave="1934" Concepto="Descuento Vales Despensa" Importe="1.00" />
+        <nomina12:Deduccion TipoDeduccion="004" Clave="1942" Concepto="Vales Despensa Electrónico" Importe="3439.00" />
+        <nomina12:Deduccion TipoDeduccion="001" Clave="1895" Concepto="IMSS" Importe="2391.13" />
+      </nomina12:Deducciones>
+      <nomina12:OtrosPagos>
+        <nomina12:OtroPago TipoOtroPago="002" Clave="5050" Concepto="Exceso de subsidio al empleo" Importe="0.00">
+          <nomina12:SubsidioAlEmpleo SubsidioCausado="0.00" />
+        </nomina12:OtroPago>
+      </nomina12:OtrosPagos>
+    </nomina12:Nomina>
+  </cfdi:Complemento>
+</cfdi:Comprobante>
